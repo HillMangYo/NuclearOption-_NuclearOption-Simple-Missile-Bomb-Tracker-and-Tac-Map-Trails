@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -626,7 +627,10 @@ internal sealed class ShotTracker : MonoBehaviour
             return;
         }
 
-        Missile[] missiles = UnityEngine.Object.FindObjectsOfType<Missile>();
+        Missile[] missiles = (MissionManager.IsRunning
+                ? UnitRegistry.allUnits.OfType<Missile>().Where(u => u != null && u.gameObject.activeInHierarchy &&
+                    (u.hideFlags & HideFlags.DontSave) == 0).OrderBy(u => u.GetInstanceID()).ToArray()
+                : UnityEngine.Object.FindObjectsOfType<Missile>());
         foreach (Missile missile in missiles)
         {
             if (missile == null ||
