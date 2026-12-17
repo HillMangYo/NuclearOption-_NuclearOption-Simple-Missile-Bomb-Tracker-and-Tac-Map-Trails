@@ -45,6 +45,15 @@ internal sealed class MapTrailGraphic : MaskableGraphic
         }
     }
 
+    // The map hides a graphic once its own rectangle leaves the visible map. That
+    // rectangle only covers the middle 86 km, so on the 164 km maps trails near the
+    // edges vanished. The drawn line is still clipped to the map, so never hide it
+    // by its rectangle.
+    public override void Cull(Rect clipRect, bool validRect)
+    {
+        base.Cull(new Rect(-1000000f, -1000000f, 2000000f, 2000000f), validRect);
+    }
+
     protected override void OnPopulateMesh(VertexHelper vertexHelper)
     {
         vertexHelper.Clear();

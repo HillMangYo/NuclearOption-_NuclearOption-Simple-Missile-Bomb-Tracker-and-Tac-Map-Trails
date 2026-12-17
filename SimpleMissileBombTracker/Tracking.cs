@@ -480,14 +480,10 @@ internal static class TrackFactory
             Outcome = ShotOutcome.InFlight
         };
 
-        GlobalPosition launch = missile.startPosition;
-        Vector3 launchVector = launch.AsVector3();
-        if (launchVector.sqrMagnitude < 0.0001f)
-        {
-            launch = GlobalPositionExtensions.ToGlobalPosition(missile.transform.position);
-        }
-
+        // Game 0.35 removed Unit.startPosition. Tracking starts as the missile spawns,
+        // so its current position is the launch point.
         GlobalPosition current = GlobalPositionExtensions.ToGlobalPosition(missile.transform.position);
+        GlobalPosition launch = current;
         track.InitializePath(launch, current, now);
         PlayerWeaponOwnership.MarkTrackedParentAsDispenser(missile);
         MarkerStore.Add(missile, track);

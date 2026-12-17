@@ -2,12 +2,12 @@
   "id": "NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails",
   "artifact": {
     "fileName": "NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails.dll",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "category": "release",
     "type": "plugin",
-    "gameVersion": "0.34",
+    "gameVersion": "0.35",
     "downloadUrl": null,
-    "hash": "sha256:0b58a600fc1b50b6179c5924a927a2d07f0e0a8d96f9acc269e08e118984f288",
+    "hash": "sha256:12a4d9f9e6c0718226ce17c432968ca876bc78ac8740ad861334993ad5a19fe0",
     "extends": null,
     "dependencies": [],
     "incompatibilities": []
